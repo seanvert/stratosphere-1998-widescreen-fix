@@ -38,16 +38,18 @@ file is modified:
    DisplayResolution = 1920x1080
    DisplayAspectRatio = display
    DisplayFilter = bilinear(25)
-   AltTabFix = keepvidmem(1)
+   AltTabFix = keepvidmem(0)
    ```
 
 Exclusive mode is the key part: it presents the palettized video surfaces and
 the 3D view through a real fullscreen flip instead of the borderless path
 that renders them black. `DisplayAspectRatio = display` stretches the 4:3
 image to fill 16:9, and `DisplayFilter = bilinear(25)` smooths the upscale
-slightly (25% blend). `AltTabFix = keepvidmem(1)` stops the game losing its
-video-memory surfaces when minimized from exclusive fullscreen, so it restores
-cleanly on return instead of black-screening/wedging with cursor trails.
+slightly (25% blend). `AltTabFix = keepvidmem(0)` keeps the game's
+non-primary video surfaces (textures) across minimize from exclusive
+fullscreen — so it restores instead of black-screening/wedging — while
+letting the primary surface be lost and recreated cleanly on return, which
+avoids stale-surface HUD flicker and cursor "staining" on the HUD panels.
 
 ## Install
 

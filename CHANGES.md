@@ -22,7 +22,7 @@ FullscreenMode = exclusive
 DisplayResolution = 1920x1080
 DisplayAspectRatio = display
 DisplayFilter = bilinear(25)
-AltTabFix = keepvidmem(1)
+AltTabFix = keepvidmem(0)
 ```
 
 ## Explicitly NOT changed
@@ -65,3 +65,11 @@ AltTabFix = keepvidmem(1)
    minimized, desktop mode restored, still responding; back → foreground,
    1920×1080 mode resumed, responding, real mouse click accepted, CPU
    advancing, no timer errors in the log.
+7. HUD flicker/cursor staining after return (with keepvidmem(1)): the 3D view
+   was fine but HUD panels flickered and the software cursor stayed stamped
+   ("staining") on the panels. `PresentDelay = on(10)` was tested over a full
+   alt-tab cycle and did not help. Changed to `keepvidmem(0)`: non-primary
+   surfaces still survive minimize (menu-stage away/back cycle clean, log
+   clean), but the primary surface — the one HUD/cursor are composited on —
+   is lost and recreated cleanly on return instead of kept stale. If HUD
+   flicker persists, the next candidate is `AltTabFix = noactivateapp(1)`.

@@ -124,7 +124,7 @@ FullscreenMode = exclusive
 DisplayResolution = $Resolution
 DisplayAspectRatio = display
 DisplayFilter = bilinear(25)
-AltTabFix = keepvidmem(1)
+AltTabFix = keepvidmem(0)
 "@
 Set-Content -Path (Join-Path $GameDir "DDrawCompat.ini") -Value $ini -Encoding ASCII
 
