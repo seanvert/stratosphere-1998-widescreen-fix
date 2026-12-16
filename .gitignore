@@ -1,0 +1,7 @@
+# Never commit binaries fetched/placed by the installer, logs, or saves
+ddraw.dll
+*.zip
+*.7z
+DDrawCompat*.log
+_backup_original_wrapper/
+SaveGame/
