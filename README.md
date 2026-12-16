@@ -76,7 +76,18 @@ game runs at your desktop resolution (smoothest Alt+Tab); pass
 `-Resolution 1920x1080` if you prefer an exact resolution and can live with a
 slower Alt+Tab.
 
-Then launch **Start Stratosphere.exe** from the game folder. Done.
+Then launch the game with **play-fixed.bat** from the game folder (it also
+starts the cursor watchdog described below). Launching `Start Stratosphere.exe`
+directly still works, just without the watchdog.
+
+### Mouse gets trapped after Alt+Tab?
+
+The game confines the mouse pointer to its small logical window while active
+and sometimes fails to release it when minimized - after Alt+Tab the pointer
+can be stuck in a tiny corner rectangle ("the mouse doesn't work anymore").
+`strat-watchdog.ps1` (started by `play-fixed.bat`, exits with the game)
+watches for that and releases the confinement whenever the game isn't the
+foreground window.
 
 ### Manual install
 

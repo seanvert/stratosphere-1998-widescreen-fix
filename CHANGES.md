@@ -79,3 +79,10 @@ AltTabFix = keepvidmem(0)
    metrics never change during Alt+Tab, and restore-to-foreground measured
    73-93 ms over three cycles. Trade-off: the 4:3 image is stretched to the
    desktop aspect (16:10 here) instead of exactly 1920x1080.
+9. Mouse trapped after Alt+Tab: the game calls ClipCursor to confine the
+   pointer to its 640x480 logical window and sometimes does not release it on
+   minimize (reproduced 1 in 5 cycles; clip stayed at (0,0,640,480) while the
+   game was minimized). An external ClipCursor(NULL) releases it system-wide
+   (verified), so `strat-watchdog.ps1` + `play-fixed.bat` now ship: the
+   watchdog clears any confinement while the game is not foreground and exits
+   with the game. Installer copies both into the game folder.

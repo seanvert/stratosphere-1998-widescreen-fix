@@ -55,4 +55,9 @@ if (Test-Path $backupDll) {
 $ini = Join-Path $GameDir "DDrawCompat.ini"
 if (Test-Path $ini) { Remove-Item $ini; Write-Host "Removed DDrawCompat.ini." }
 
+foreach ($f in @("strat-watchdog.ps1", "play-fixed.bat")) {
+    $p = Join-Path $GameDir $f
+    if (Test-Path $p) { Remove-Item $p; Write-Host "Removed $f." }
+}
+
 Write-Host "Uninstall complete. Save games were not touched."

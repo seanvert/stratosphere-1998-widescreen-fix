@@ -133,12 +133,19 @@ Set-Content -Path (Join-Path $GameDir "DDrawCompat.ini") -Value $ini -Encoding A
 $log = Join-Path $GameDir "DDrawCompat-strat.log"
 if (Test-Path $log) { Remove-Item $log }
 
+# cursor-clip watchdog + launcher (fixes the mouse staying trapped after Alt+Tab)
+foreach ($f in @("strat-watchdog.ps1", "play-fixed.bat")) {
+    $src = Join-Path $PSScriptRoot $f
+    if (Test-Path $src) { Copy-Item $src (Join-Path $GameDir $f) -Force }
+}
+
 Write-Host ""
 Write-Host "Done. Changes in $GameDir :"
 Write-Host "  ddraw.dll        -> DDrawCompat $DDC_VERSION (official release, hash-verified)"
 Write-Host "  DDrawCompat.ini  -> exclusive fullscreen, $Resolution, stretched to fill"
 Write-Host "  (previous wrapper backed up in _backup_original_wrapper\ if one existed)"
 Write-Host ""
-Write-Host "Launch the game via 'Start Stratosphere.exe' in that folder."
+Write-Host "Launch the game via 'play-fixed.bat' in that folder (adds the cursor watchdog),"
+Write-Host "or via 'Start Stratosphere.exe' directly without it."
 Write-Host "Notes: the screen blanks briefly while the display mode switches (normal),"
 Write-Host "and this engine only plays video while the game window has focus."
