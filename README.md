@@ -17,6 +17,9 @@ widescreen **1920×1080 fullscreen**.
   renders black/garbled in current DDrawCompat).
 - Black/grey untextured terrain when forcing a borderless 1080p mode on a
   1920×1200 desktop.
+- After Alt+Tab away and back: black screen, cursor trails/ghosts, and the
+  game wedging (not responding) — in a fullscreen mouse-hook it can even hold
+  the mouse hostage system-wide until the process is killed.
 - Stretched or letterboxed 4:3 image instead of a full widescreen picture.
 
 ## The fix (exactly what changes)
@@ -35,13 +38,16 @@ file is modified:
    DisplayResolution = 1920x1080
    DisplayAspectRatio = display
    DisplayFilter = bilinear(25)
+   AltTabFix = keepvidmem(1)
    ```
 
 Exclusive mode is the key part: it presents the palettized video surfaces and
 the 3D view through a real fullscreen flip instead of the borderless path
 that renders them black. `DisplayAspectRatio = display` stretches the 4:3
 image to fill 16:9, and `DisplayFilter = bilinear(25)` smooths the upscale
-slightly (25% blend).
+slightly (25% blend). `AltTabFix = keepvidmem(1)` stops the game losing its
+video-memory surfaces when minimized from exclusive fullscreen, so it restores
+cleanly on return instead of black-screening/wedging with cursor trails.
 
 ## Install
 

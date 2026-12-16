@@ -22,6 +22,7 @@ FullscreenMode = exclusive
 DisplayResolution = 1920x1080
 DisplayAspectRatio = display
 DisplayFilter = bilinear(25)
+AltTabFix = keepvidmem(1)
 ```
 
 ## Explicitly NOT changed
@@ -53,3 +54,14 @@ DisplayFilter = bilinear(25)
    early unless the game window has keyboard focus, and the window
    minimizes on focus loss — so the video freezes/blacks out whenever the
    game is alt-tabbed away from. Not a wrapper bug; click the window to resume.
+6. Alt+Tab wedge fix: in exclusive fullscreen without `AltTabFix`, alt-tabbing
+   away and back left the game black-screened with cursor trails, then wedged
+   (`Responding=False`, every thread waiting, log line
+   `ERROR: Tick timer failed`) — its restore-after-vidmem-loss path never
+   completed, and the hung fullscreen mouse hook held system mouse input
+   until the process was killed/rebooted. Adding
+   `AltTabFix = keepvidmem(1)` (prevents vidmem surface loss on minimize)
+   was verified with two full away/back cycles at mission stage: away →
+   minimized, desktop mode restored, still responding; back → foreground,
+   1920×1080 mode resumed, responding, real mouse click accepted, CPU
+   advancing, no timer errors in the log.
