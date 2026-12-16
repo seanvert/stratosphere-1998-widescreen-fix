@@ -23,6 +23,7 @@ DisplayResolution = 1920x1080
 DisplayAspectRatio = display
 DisplayFilter = bilinear(25)
 AltTabFix = keepvidmem(0)
+VertexFixup = cpu
 ```
 
 ## Explicitly NOT changed
@@ -86,3 +87,12 @@ AltTabFix = keepvidmem(0)
    (verified), so `strat-watchdog.ps1` + `play-fixed.bat` now ship: the
    watchdog clears any confinement while the game is not foreground and exits
    with the game. Installer copies both into the game folder.
+10. Ground texture overlapping the surrounding mountains: the 3D stage
+    already used a 24-bit depth buffer (X8D24 per the log), so this was not
+    plain z precision. `VertexFixup = cpu` makes DDrawCompat apply its
+    vertex fixups (including invalid Z/RHW coordinate correction) on the
+    CPU instead of the GPU - the GPU path is documented as "slightly less
+    accurate, which may cause minor 3D graphical artifacts in rare cases".
+    Confirmed fixed by the user in a mission. Vertex buffers are in system
+    memory by default (VertexBufferMemoryType=sysmem), which the CPU path
+    requires.

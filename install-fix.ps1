@@ -127,6 +127,7 @@ DisplayResolution = $Resolution
 DisplayAspectRatio = display
 DisplayFilter = bilinear(25)
 AltTabFix = keepvidmem(0)
+VertexFixup = cpu
 "@
 Set-Content -Path (Join-Path $GameDir "DDrawCompat.ini") -Value $ini -Encoding ASCII
 

@@ -21,6 +21,9 @@ widescreen **1920×1080 fullscreen**.
   game wedging (not responding) — in a fullscreen mouse-hook it can even hold
   the mouse hostage system-wide until the process is killed.
 - Stretched or letterboxed 4:3 image instead of a full widescreen picture.
+- Ground texture overlapping / z-fighting with the surrounding mountains
+  (the GPU vertex-fixup path is slightly inaccurate; `VertexFixup = cpu`
+  applies the Z/RHW fixes on the CPU instead).
 
 ## The fix (exactly what changes)
 
@@ -39,6 +42,7 @@ file is modified:
    DisplayAspectRatio = display
    DisplayFilter = bilinear(25)
    AltTabFix = keepvidmem(0)
+   VertexFixup = cpu
    ```
 
    `DisplayResolution = desktop` matters for Alt+Tab: the game runs at your
