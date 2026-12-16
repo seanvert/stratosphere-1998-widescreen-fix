@@ -35,11 +35,18 @@ file is modified:
    ```ini
    LogLevel = info
    FullscreenMode = exclusive
-   DisplayResolution = 1920x1080
+   DisplayResolution = desktop
    DisplayAspectRatio = display
    DisplayFilter = bilinear(25)
    AltTabFix = keepvidmem(0)
    ```
+
+   `DisplayResolution = desktop` matters for Alt+Tab: the game runs at your
+   desktop resolution, so switching away never changes the display mode and
+   Alt+Tab is nearly instant. With an explicit resolution (e.g. `1920x1080`
+   on a 1920x1200 desktop) each Alt+Tab performs a full mode switch, which
+   measured as up to ~8 s of black screen before the desktop came back;
+   at desktop resolution the game window is restored in ~80 ms.
 
 Exclusive mode is the key part: it presents the palettized video surfaces and
 the 3D view through a real fullscreen flip instead of the borderless path
@@ -64,9 +71,10 @@ powershell -ExecutionPolicy Bypass -File .\install-fix.ps1
 ```
 
 Or just double-click `install-fix.bat`. The script auto-detects the game
-folder (override with `-GameDir "D:\Games\Stratosphere"`). If your display's
-native resolution isn't 1920×1080, pass it explicitly, e.g.
-`-Resolution 1920x1200`.
+folder (override with `-GameDir "D:\Games\Stratosphere"`). By default the
+game runs at your desktop resolution (smoothest Alt+Tab); pass
+`-Resolution 1920x1080` if you prefer an exact resolution and can live with a
+slower Alt+Tab.
 
 Then launch **Start Stratosphere.exe** from the game folder. Done.
 

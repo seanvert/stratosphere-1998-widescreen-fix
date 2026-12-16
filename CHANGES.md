@@ -73,3 +73,9 @@ AltTabFix = keepvidmem(0)
    clean), but the primary surface — the one HUD/cursor are composited on —
    is lost and recreated cleanly on return instead of kept stale. If HUD
    flicker persists, the next candidate is `AltTabFix = noactivateapp(1)`.
+8. Alt+Tab speed: `DisplayResolution = 1920x1080` on a 1920x1200 desktop
+   forced a display-mode switch on every Alt+Tab (measured up to ~8 s until
+   the desktop mode was restored). Changed to `DisplayResolution = desktop`:
+   metrics never change during Alt+Tab, and restore-to-foreground measured
+   73-93 ms over three cycles. Trade-off: the 4:3 image is stretched to the
+   desktop aspect (16:10 here) instead of exactly 1920x1080.

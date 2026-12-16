@@ -20,8 +20,10 @@
     Folder containing strat.exe. Auto-detected if omitted.
 
 .PARAMETER Resolution
-    Display resolution to force, e.g. 1920x1080 (default) or 1920x1200.
-    Must be a resolution your display supports.
+    Display resolution to force: 'desktop' (default - the game runs at your
+    desktop resolution, so Alt+Tab never switches display mode and is nearly
+    instant) or an explicit size like 1920x1080 (crisper exact resolution,
+    but Alt+Tab then pays a display-mode switch).
 
 .PARAMETER ZipPath
     Use a local DDrawCompat-v0.7.2.zip instead of downloading (offline use).
@@ -33,7 +35,7 @@
 [CmdletBinding()]
 param(
     [string]$GameDir,
-    [string]$Resolution = "1920x1080",
+    [string]$Resolution = "desktop",
     [string]$ZipPath
 )
 $ErrorActionPreference = "Stop"
@@ -63,8 +65,8 @@ function Find-GameDir([string]$Hint) {
     throw "Game folder not found. Re-run with -GameDir `"C:\path\to\Stratosphere`"."
 }
 
-if ($Resolution -notmatch '^\d{2,5}x\d{2,5}$') {
-    throw "Invalid -Resolution '$Resolution'. Use WIDTHxHEIGHT, e.g. 1920x1080."
+if ($Resolution -ne "desktop" -and $Resolution -notmatch '^\d{2,5}x\d{2,5}$') {
+    throw "Invalid -Resolution '$Resolution'. Use 'desktop' or WIDTHxHEIGHT, e.g. 1920x1080."
 }
 
 $GameDir = Find-GameDir $GameDir
